@@ -1,0 +1,30 @@
+# Gradle / build output
+.gradle/
+build/
+.kotlin/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+.externalNativeBuild/
+.cxx/
+
+# Signing secrets: never commit
+*.keystore
+*.jks
+keystore.properties
+google-services.json
+
+# Logs
+*.log
+
+# Claude Code: local-only settings
+.claude/settings.local.json

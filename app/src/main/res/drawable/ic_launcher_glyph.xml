@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A rounded frame with a play mark: a picture that moves. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,34h28a8,8 0,0 1,8 8v24a8,8 0,0 1,-8 8h-28a8,8 0,0 1,-8 -8v-24a8,8 0,0 1,8 -8z"
+        android:strokeWidth="4"
+        android:strokeColor="#FFFFFFFF" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M49,45.5L61,54L49,62.5Z" />
+</vector>
