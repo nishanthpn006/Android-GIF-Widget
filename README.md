@@ -6,7 +6,8 @@ animating on the Home screen. Stock Android widgets can't do this: an `ImageView
 ## Features
 - Animated GIFs keep playing on the Home screen, with their original frame timing
 - Static JPEG, PNG, WebP and HEIC images
-- Pick from Gallery, Google Photos or Files
+- **Tap the widget** to pick a new photo or GIF right away (system photo picker; documents picker as fallback)
+- **Widget settings** (fill/fit, corners, remove): long-press the app icon → Widget settings, or open the app
 - Fill (crop to the widget) or Fit (keep the whole image, transparent around it)
 - Adjustable corner roundness (0–48 dp), edge to edge, no buttons or text on the widget
 - Freely resizable; frames are re-rendered for the new size
@@ -46,7 +47,10 @@ animating on the Home screen. Stock Android widgets can't do this: an `ImageView
 1. Download the APK from [Releases](../../releases), or build it (see below), and copy it to the phone.
 2. Open it, allow installs from that source, then tap **Install**.
 3. Long-press the Home screen → **Widgets** → **GIF Frame**, and drag it onto the screen.
-4. Pick a photo or GIF and tap **Save**. Tap the widget any time to change it.
+4. Pick a photo or GIF and tap **Save**.
+5. Tap the widget to swap the image. For fill/fit, corners or remove, long-press the GIF Frame app icon →
+   **Widget settings**. Long-press on the widget itself belongs to the launcher (move/resize/remove): Android
+   widgets cannot define their own long-press.
 
 On OnePlus/OxygenOS: if the widget is blank after a reboot, allow GIF Frame to run in the background
 (Settings → Apps → GIF Frame → Battery).
@@ -79,7 +83,8 @@ app/src/main/java/com/gifframe/widget/
   FrameProvider.kt        read-only provider that serves frames to the launcher
   WidgetStore.kt          per-widget settings, copied source file, render state
   BootReceiver.kt         re-sends widgets after reboot or app update
-  MainActivity.kt         intro screen and "Add widget" button
+  QuickPickActivity.kt    tap on widget → photo picker → replace image, keep settings
+  MainActivity.kt         intro, "Add widget", "Customize widget"; target of the app-icon shortcut
 app/src/main/res/         layouts (widget_photo, widget_frame), widget info XML, theme
 docs/screenshots/         README images
 ```

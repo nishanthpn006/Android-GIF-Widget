@@ -34,6 +34,13 @@
             android:textColor="@color/text_soft"
             android:textSize="16sp" />
 
+        <LinearLayout
+            android:id="@+id/widget_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="vertical" />
+
         <Button
             android:id="@+id/add_widget"
             style="@style/PrimaryButton"

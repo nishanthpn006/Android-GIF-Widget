@@ -16,6 +16,11 @@
         <item name="android:textColorSecondary">@color/text_soft</item>
     </style>
 
+    <style name="TranslucentTheme" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
     <style name="PrimaryButton" parent="android:Widget.Material.Button">
         <item name="android:background">@drawable/button_primary</item>
         <item name="android:textColor">#FF0C0C0E</item>

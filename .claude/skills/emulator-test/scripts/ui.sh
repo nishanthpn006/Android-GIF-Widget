@@ -3,6 +3,7 @@
 # ui.sh tap "Text"      -> tap the first element whose text or content-desc equals Text
 A=/opt/android-sdk/platform-tools/adb
 dump() {
+  $A shell rm -f /sdcard/ui.xml  # never read a stale dump when a dump fails
   for i in 1 2 3; do
     $A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && break
     sleep 3

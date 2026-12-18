@@ -21,7 +21,10 @@
     <string name="render_failed">Couldn\'t prepare this image for the widget</string>
 
     <string name="main_title">GIF Frame</string>
-    <string name="main_body">Photos and animated GIFs on your Home screen.\n\n1. Long-press an empty spot on your Home screen.\n2. Tap Widgets, find GIF Frame and drag it onto the screen.\n3. Choose a photo or GIF from your gallery, then tap Save.\n\nTap the widget at any time to change the image, switch between fill and fit, or adjust the corners. Long-press it to resize.</string>
+    <string name="main_body">Photos and animated GIFs on your Home screen.\n\n1. Long-press an empty spot on your Home screen.\n2. Tap Widgets, find GIF Frame and drag it onto the screen.\n3. Choose a photo or GIF from your gallery, then tap Save.\n\nTap the widget to choose a new photo or GIF.\nFill or fit, corners and remove: here, or long-press the GIF Frame app icon and choose Widget settings.\nLong-pressing the widget itself belongs to your launcher (move, resize, remove).</string>
     <string name="add_widget">Add widget to Home screen</string>
+    <string name="customize_widget">Customize widget</string>
+    <string name="customize_widget_n">Customize widget %1$d</string>
+    <string name="shortcut_settings">Widget settings</string>
     <string name="pin_failed">Your launcher didn\'t accept the request. Add it from the Widgets list instead.</string>
 </resources>

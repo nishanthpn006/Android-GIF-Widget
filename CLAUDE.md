@@ -9,11 +9,16 @@ Overview, features and the user-facing build steps are in README.md: don't repea
   `sourceVersion|WxH|fill|radius` changes; builds `ViewFlipper` RemoteViews from frame URIs.
 - `FrameProvider.kt`: exported read-only provider; paths are `<widgetId>/<randomToken>/<frame>.png`.
 - `WidgetStore.kt`: SharedPreferences + files under `filesDir/sources` and `filesDir/frames`.
-- `ConfigActivity.kt`: picker (ACTION_GET_CONTENT), preview, Save → `WidgetUpdater.submit`.
+- `QuickPickActivity.kt`: widget tap target. PICK_IMAGES photo picker (API 33, or 30–32 with SdkExtensions R ≥ 2),
+  else GET_CONTENT; imports, commits and re-renders with the saved settings.
+- `ConfigActivity.kt`: settings (picker, fill/fit, corners, remove). Opened on placement, from MainActivity, and
+  from the app-icon shortcut (`res/xml/shortcuts.xml`).
 
 ## Hard constraints (don't "fix" these)
 - RemoteViews can't animate an ImageView. Animation = `ViewFlipper` children, flipped by the **launcher**.
   Never push frames from the app with a timer or service.
+- RemoteViews has no long-click and the launcher owns long-press on widgets: settings live in the app and its shortcut.
+- Don't use ACTION_PICK for the tap picker: gallery apps may return media URIs without a read grant.
 - Pass frames by content URI, never `setImageViewBitmap` (1 MB binder limit).
 - Each new render needs a new token: ImageView ignores `setImageURI` with an unchanged URI.
 - Rounded corners are baked into the PNGs (no outline clipping in RemoteViews before API 31).

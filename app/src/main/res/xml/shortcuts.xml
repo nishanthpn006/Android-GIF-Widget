@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon → "Widget settings". The widget's own long-press belongs to the launcher. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutId="widget_settings"
+        android:shortcutLongLabel="@string/shortcut_settings"
+        android:shortcutShortLabel="@string/shortcut_settings">
+        <intent
+            android:action="com.gifframe.widget.WIDGET_SETTINGS"
+            android:targetClass="com.gifframe.widget.MainActivity"
+            android:targetPackage="com.gifframe.widget" />
+    </shortcut>
+</shortcuts>

@@ -90,7 +90,7 @@ object WidgetUpdater {
         rv.setInt(R.id.flipper, "setFlipInterval", r.intervalMs)
         rv.setViewVisibility(R.id.flipper, View.VISIBLE)
         rv.setViewVisibility(R.id.empty, View.GONE)
-        rv.setOnClickPendingIntent(R.id.root, editIntent(c, id))
+        rv.setOnClickPendingIntent(R.id.root, pickIntent(c, id))
         return rv
     }
 
@@ -100,7 +100,7 @@ object WidgetUpdater {
         rv.setViewVisibility(R.id.flipper, View.GONE)
         rv.setViewVisibility(R.id.empty, View.VISIBLE)
         rv.setTextViewText(R.id.empty_text, text)
-        rv.setOnClickPendingIntent(R.id.root, editIntent(c, id))
+        rv.setOnClickPendingIntent(R.id.root, pickIntent(c, id))
         return rv
     }
 
@@ -110,8 +110,8 @@ object WidgetUpdater {
         .path("$id/$token/$frame.png")
         .build()
 
-    private fun editIntent(c: Context, id: Int): PendingIntent {
-        val i = Intent(c, ConfigActivity::class.java)
+    private fun pickIntent(c: Context, id: Int): PendingIntent {
+        val i = Intent(c, QuickPickActivity::class.java)
             .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
             .setData(Uri.parse("gifframe://widget/$id"))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
