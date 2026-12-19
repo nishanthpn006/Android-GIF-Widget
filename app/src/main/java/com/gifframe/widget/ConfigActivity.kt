@@ -103,9 +103,10 @@ class ConfigActivity : Activity() {
 
         previewBox.post { sizePreviewBox(); loadPreview(currentSource()) }
 
-        // Placing a new widget: go straight to the gallery.
-        val placing = intent.action == AppWidgetManager.ACTION_APPWIDGET_CONFIGURE
-        if (placing && savedInstanceState == null && !WidgetStore.hasSource(this, widgetId)) pick()
+        // Opened by the launcher (placing the widget, or its long-press "reconfigure"/edit option):
+        // go straight to the media picker to choose or change the photo or GIF.
+        val fromLauncher = intent.action == AppWidgetManager.ACTION_APPWIDGET_CONFIGURE
+        if (fromLauncher && savedInstanceState == null) pick()
     }
 
     override fun onSaveInstanceState(out: Bundle) {

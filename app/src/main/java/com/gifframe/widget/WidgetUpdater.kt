@@ -90,7 +90,8 @@ object WidgetUpdater {
         rv.setInt(R.id.flipper, "setFlipInterval", r.intervalMs)
         rv.setViewVisibility(R.id.flipper, View.VISIBLE)
         rv.setViewVisibility(R.id.empty, View.GONE)
-        rv.setOnClickPendingIntent(R.id.root, pickIntent(c, id))
+        // A tap only opens the Photos app. Changing the image is a separate action (see PhotosApp).
+        rv.setOnClickPendingIntent(R.id.root, PhotosApp.pendingIntent(c, id))
         return rv
     }
 
@@ -100,6 +101,7 @@ object WidgetUpdater {
         rv.setViewVisibility(R.id.flipper, View.GONE)
         rv.setViewVisibility(R.id.empty, View.VISIBLE)
         rv.setTextViewText(R.id.empty_text, text)
+        // Nothing to show yet (or the image failed): a tap adds a photo or GIF.
         rv.setOnClickPendingIntent(R.id.root, pickIntent(c, id))
         return rv
     }

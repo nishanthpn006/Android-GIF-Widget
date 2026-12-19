@@ -19,9 +19,10 @@ import kotlin.concurrent.thread
 import kotlin.math.max
 
 /**
- * Opened by a tap on the widget: opens the phone's Photos/Gallery app in pick mode and puts the
- * chosen photo or GIF on the widget, keeping its fill/fit and corner settings. Shows nothing of
- * its own except a spinner while the frames are prepared.
+ * "Change photo or GIF": opens the phone's Photos/Gallery app in pick mode and puts the chosen
+ * photo or GIF on the widget, keeping its fill/fit and corner settings. Started by the app-icon
+ * shortcut, the app's Replace button, and a tap on an empty widget (a tap on a widget with an
+ * image only opens Photos). Shows nothing of its own except a spinner while frames are prepared.
  */
 class QuickPickActivity : Activity() {
 

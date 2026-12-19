@@ -36,11 +36,11 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // App-icon shortcut "Widget settings": with one widget, open its settings directly.
-        if (savedInstanceState == null && intent.action == ACTION_WIDGET_SETTINGS) {
+        // App-icon shortcuts. With one widget they act on it directly; with several, this screen opens.
+        if (savedInstanceState == null && intent.action in setOf(ACTION_WIDGET_SETTINGS, ACTION_CHANGE_MEDIA)) {
             val ids = WidgetUpdater.allIds(this)
             if (ids.size == 1) {
-                openSettings(ids[0])
+                if (intent.action == ACTION_CHANGE_MEDIA) changeMedia(ids[0]) else openSettings(ids[0])
                 finish()
                 return
             }
@@ -56,10 +56,7 @@ class MainActivity : Activity() {
         addButton = findViewById(R.id.add_widget)
         findViewById<View>(R.id.hero).clipToOutline = true
 
-        findViewById<Button>(R.id.replace).setOnClickListener {
-            // Same flow as tapping the widget: Photos opens, the pick replaces the widget's media.
-            startActivity(Intent(this, QuickPickActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, selectedId))
-        }
+        findViewById<Button>(R.id.replace).setOnClickListener { changeMedia(selectedId) }
         findViewById<Button>(R.id.customize).setOnClickListener { openSettings(selectedId) }
 
         val mgr = AppWidgetManager.getInstance(this)
@@ -73,7 +70,7 @@ class MainActivity : Activity() {
         }
 
         row(R.id.row_tap, R.drawable.ic_tap, R.string.how_tap_title, R.string.how_tap_body)
-        row(R.id.row_settings, R.drawable.ic_sliders, R.string.how_settings_title, R.string.how_settings_body)
+        row(R.id.row_settings, R.drawable.ic_photo_large, R.string.how_settings_title, R.string.how_settings_body)
         row(R.id.row_hold, R.drawable.ic_hold, R.string.how_hold_title, R.string.how_hold_body)
     }
 
@@ -177,11 +174,17 @@ class MainActivity : Activity() {
         row.findViewById<TextView>(R.id.row_body).setText(body)
     }
 
+    /** Media picker (Photos in pick mode); the choice replaces the widget's photo or GIF. */
+    private fun changeMedia(id: Int) {
+        startActivity(Intent(this, QuickPickActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
+    }
+
     private fun openSettings(id: Int) {
         startActivity(Intent(this, ConfigActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
     }
 
     companion object {
         const val ACTION_WIDGET_SETTINGS = "com.gifframe.widget.WIDGET_SETTINGS"
+        const val ACTION_CHANGE_MEDIA = "com.gifframe.widget.CHANGE_MEDIA"
     }
 }

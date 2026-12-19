@@ -16,6 +16,10 @@
             <action android:name="android.intent.action.PICK" />
             <data android:scheme="content" android:mimeType="image/*" />
         </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_GALLERY" />
+        </intent>
         <package android:name="com.oneplus.gallery" />
         <package android:name="com.oplus.gallery" />
         <package android:name="com.coloros.gallery3d" />
@@ -41,7 +45,7 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Tap on the widget: opens the Photos/Gallery app to pick a photo or GIF. -->
+        <!-- Change photo or GIF: Photos/Gallery app in pick mode, result goes on the widget. -->
         <activity
             android:name=".QuickPickActivity"
             android:excludeFromRecents="true"

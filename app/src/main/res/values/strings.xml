@@ -41,13 +41,15 @@
     <string name="add_another">Add another widget</string>
     <string name="how_title">How it works</string>
     <string name="how_tap_title">Tap the widget</string>
-    <string name="how_tap_body">Opens Photos. Pick a photo or GIF and it replaces the one on the widget.</string>
-    <string name="how_settings_title">Customize</string>
-    <string name="how_settings_body">Fill or fit, corner roundness and remove: here, or long-press the GIF Frame app icon and choose Widget settings.</string>
+    <string name="how_tap_body">Opens your Photos app, just to browse. Nothing on the widget changes.</string>
+    <string name="how_settings_title">Change photo or GIF</string>
+    <string name="how_settings_body">Hold the GIF Frame app icon and choose Change photo or GIF, or use Replace above. Fill or fit, corners and remove: Customize, or hold the app icon and choose Widget settings.</string>
     <string name="how_hold_title">Long-press the widget</string>
-    <string name="how_hold_body">Belongs to your launcher: move, resize or remove it.</string>
+    <string name="how_hold_body">Android gives this to your launcher (move, resize, remove). If its menu offers a widget settings or edit option, that opens the media picker.</string>
     <string name="how_footer">To add the widget by hand: long-press an empty spot on the Home screen, tap Widgets, then drag GIF Frame onto the screen.</string>
     <string name="add_widget">Add widget to Home screen</string>
     <string name="shortcut_settings">Widget settings</string>
+    <string name="shortcut_change">Change photo or GIF</string>
+    <string name="shortcut_change_short">Change photo</string>
     <string name="pin_failed">Your launcher didn\'t accept the request. Add it from the Widgets list instead.</string>
 </resources>

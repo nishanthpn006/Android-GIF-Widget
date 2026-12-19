@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Long-press the app icon → "Widget settings". The widget's own long-press belongs to the launcher. -->
+<!-- Long-press (hold) the app icon. The widget's own long-press belongs to the launcher, so this is
+     where "change the photo or GIF" lives, next to the settings. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_change"
+        android:shortcutId="change_media"
+        android:shortcutLongLabel="@string/shortcut_change"
+        android:shortcutShortLabel="@string/shortcut_change_short">
+        <intent
+            android:action="com.gifframe.widget.CHANGE_MEDIA"
+            android:targetClass="com.gifframe.widget.MainActivity"
+            android:targetPackage="com.gifframe.widget" />
+    </shortcut>
     <shortcut
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_settings"
