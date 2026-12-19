@@ -14,8 +14,8 @@ android {
         // OnePlus 7T shipped with Android 10 (API 29) and was updated up to Android 12.
         minSdk = 29
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     // Release signing comes from keystore.properties (git-ignored, see README). Without it the

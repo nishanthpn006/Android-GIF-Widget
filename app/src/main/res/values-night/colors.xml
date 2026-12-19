@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark: near-black background, raised graphite cards, soft white text. -->
+    <color name="bg">#FF09090B</color>
+    <color name="card">#FF1A1A1D</color>
+    <color name="text">#FFF4F4F6</color>
+    <color name="text_soft">#FF9C9CA3</color>
+    <color name="text_faint">#FF5E5E65</color>
+    <color name="hairline">#1FFFFFFF</color>
+    <color name="fill">#FF2A2A2E</color>
+    <color name="fill_pressed">#FF37373C</color>
+    <color name="segment_on">#FF48484E</color>
+    <color name="primary">#FFF4F4F6</color>
+    <color name="primary_pressed">#FFD4D4D8</color>
+    <color name="on_primary">#FF09090B</color>
+    <color name="accent">#FFFF7A57</color>
+    <color name="destructive">#FFFF6369</color>
+    <color name="badge_bg">#99000000</color>
+    <color name="shadow">#66000000</color>
+    <color name="accent_tint">#29FF7A57</color>
+</resources>

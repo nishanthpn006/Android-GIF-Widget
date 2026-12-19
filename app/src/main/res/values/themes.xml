@@ -1,19 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FF0C0C0E</color>
-    <color name="card">#FF1A1A1E</color>
-    <color name="text">#FFF2F2F4</color>
-    <color name="text_soft">#FF9A9AA2</color>
-    <color name="accent">#FFF2F2F4</color>
+    <!-- Light/dark split lives in Theme.Base (values-night overrides it); everything else is shared. -->
+    <style name="Theme.Base" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
 
-    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <style name="AppTheme" parent="Theme.Base">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:colorAccent">@color/accent</item>
         <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:colorControlHighlight">@color/hairline</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/text_soft</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowAnimationStyle">@style/ScreenTransitions</item>
+    </style>
+
+    <!-- Screens rise in and leave along the same path. -->
+    <style name="ScreenTransitions" parent="android:Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_out</item>
     </style>
 
     <style name="TranslucentTheme" parent="android:Theme.Translucent.NoTitleBar">
@@ -21,29 +32,77 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
 
-    <style name="PrimaryButton" parent="android:Widget.Material.Button">
-        <item name="android:background">@drawable/button_primary</item>
-        <item name="android:textColor">#FF0C0C0E</item>
+    <style name="Text" />
+
+    <!-- Type scale: tight tracking on large text, neutral on body, open on small caps. -->
+    <style name="Text.LargeTitle">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Text.Headline">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="Text.Body">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="Text.Secondary" parent="Text.Body">
+        <item name="android:textColor">@color/text_soft</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Text.Section">
+        <item name="android:textColor">@color/text_soft</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Label" parent="Text.Body">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ButtonBase" parent="android:Widget.Material.Button">
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
-
-    <style name="SecondaryButton" parent="android:Widget.Material.Button">
+    <style name="PrimaryButton" parent="ButtonBase">
+        <item name="android:background">@drawable/button_primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+    </style>
+    <style name="SecondaryButton" parent="ButtonBase">
         <item name="android:background">@drawable/button_secondary</item>
         <item name="android:textColor">@color/text</item>
-        <item name="android:textAllCaps">false</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:minHeight">52dp</item>
-        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="DestructiveButton" parent="SecondaryButton">
+        <item name="android:textColor">@color/destructive</item>
     </style>
 
-    <style name="Label">
-        <item name="android:textColor">@color/text_soft</item>
-        <item name="android:textSize">14sp</item>
+    <style name="Card">
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:elevation">@dimen/card_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow</item>
+    </style>
+
+    <style name="Segment">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/segment_item</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">15sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
 </resources>

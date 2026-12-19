@@ -6,19 +6,25 @@ animating on the Home screen. Stock Android widgets can't do this: an `ImageView
 ## Features
 - Animated GIFs keep playing on the Home screen, with their original frame timing
 - Static JPEG, PNG, WebP and HEIC images
-- **Tap the widget** to pick a new photo or GIF right away (system photo picker; documents picker as fallback)
+- **Tap the widget** to open your Photos/Gallery app (OnePlus Gallery on a OnePlus 7T) and pick a new photo or GIF;
+  it replaces the one on the widget. Falls back to the system photo picker, then the documents picker
 - **Widget settings** (fill/fit, corners, remove): long-press the app icon → Widget settings, or open the app
 - Fill (crop to the widget) or Fit (keep the whole image, transparent around it)
 - Adjustable corner roundness (0–48 dp), edge to edge, no buttons or text on the widget
 - Freely resizable; frames are re-rendered for the new size
-- Live animated preview in the settings screen
+- Live animated preview in the settings screen, with a GIF / PHOTO badge
+- Minimal light and dark themes that follow the system setting
 - Survives reboots and app updates; the original file is copied into app storage
 - No background service: the launcher runs the animation, and the app can be killed
 
 ## Screenshots
-| GIF on the Home screen | Photo, Fit mode, 44 dp corners | Settings (GIF) | Settings (Fit) |
+| App (light) | App (dark) | Customize (light) | Customize (dark) |
 |---|---|---|---|
-| ![](docs/screenshots/widget-gif.png) | ![](docs/screenshots/widget-photo-fit.png) | ![](docs/screenshots/settings-gif.png) | ![](docs/screenshots/settings-fit.png) |
+| ![](docs/screenshots/app-home-light.png) | ![](docs/screenshots/app-home-dark.png) | ![](docs/screenshots/app-customize-light.png) | ![](docs/screenshots/app-customize-dark.png) |
+
+| GIF on the Home screen | Photo, Fit mode, 44 dp corners |
+|---|---|
+| ![](docs/screenshots/widget-gif.png) | ![](docs/screenshots/widget-photo-fit.png) |
 
 ## Technology stack
 - Kotlin, Android framework APIs only (no AndroidX UI libraries)
@@ -48,7 +54,9 @@ animating on the Home screen. Stock Android widgets can't do this: an `ImageView
 2. Open it, allow installs from that source, then tap **Install**.
 3. Long-press the Home screen → **Widgets** → **GIF Frame**, and drag it onto the screen.
 4. Pick a photo or GIF and tap **Save**.
-5. Tap the widget to swap the image. For fill/fit, corners or remove, long-press the GIF Frame app icon →
+5. Tap the widget: your Photos app opens. Pick a photo or GIF and it replaces the current one. If several
+   gallery apps are installed and none is the default, Android asks once which one to use (choose **Always**).
+   If the Photos app hands back a file without access to it, GIF Frame asks for photo access once. For fill/fit, corners or remove, long-press the GIF Frame app icon →
    **Widget settings**. Long-press on the widget itself belongs to the launcher (move/resize/remove): Android
    widgets cannot define their own long-press.
 
@@ -83,9 +91,10 @@ app/src/main/java/com/gifframe/widget/
   FrameProvider.kt        read-only provider that serves frames to the launcher
   WidgetStore.kt          per-widget settings, copied source file, render state
   BootReceiver.kt         re-sends widgets after reboot or app update
-  QuickPickActivity.kt    tap on widget → photo picker → replace image, keep settings
-  MainActivity.kt         intro, "Add widget", "Customize widget"; target of the app-icon shortcut
-app/src/main/res/         layouts (widget_photo, widget_frame), widget info XML, theme
+  QuickPickActivity.kt    tap on widget → Photos/Gallery app (ACTION_PICK) → replace image, keep settings
+  MainActivity.kt         home: live preview, Replace / Customize, Add widget; target of the app-icon shortcut
+  MediaPreview.kt         in-app preview decoding and the GIF / PHOTO badge
+app/src/main/res/         layouts, widget info XML; values/ + values-night/ hold the light and dark themes
 docs/screenshots/         README images
 ```
 

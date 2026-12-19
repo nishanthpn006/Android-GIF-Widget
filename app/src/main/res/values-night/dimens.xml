@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shadows don't read on black: dark cards separate by tone and a hairline instead. -->
+    <dimen name="card_elevation">0dp</dimen>
+</resources>

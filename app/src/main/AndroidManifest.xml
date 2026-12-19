@@ -2,6 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only requested if the Photos app hands back a picked file without a read grant. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- Android 11+ package visibility: find the Photos/Gallery app for a widget tap. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PICK" />
+            <data android:mimeType="image/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PICK" />
+            <data android:scheme="content" android:mimeType="image/*" />
+        </intent>
+        <package android:name="com.oneplus.gallery" />
+        <package android:name="com.oplus.gallery" />
+        <package android:name="com.coloros.gallery3d" />
+        <package android:name="com.google.android.apps.photos" />
+    </queries>
 
     <application
         android:allowBackup="false"
@@ -22,7 +41,7 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- Tap on the widget: straight to the photo picker. -->
+        <!-- Tap on the widget: opens the Photos/Gallery app to pick a photo or GIF. -->
         <activity
             android:name=".QuickPickActivity"
             android:excludeFromRecents="true"

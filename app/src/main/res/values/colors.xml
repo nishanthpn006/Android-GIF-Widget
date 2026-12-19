@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light: warm paper background, white cards, ink text. -->
+    <color name="bg">#FFF4F4F6</color>
+    <color name="card">#FFFFFFFF</color>
+    <color name="text">#FF1C1C1F</color>
+    <color name="text_soft">#FF6C6C72</color>
+    <color name="text_faint">#FFA3A3A9</color>
+    <color name="hairline">#1A000000</color>
+    <color name="fill">#FFE7E7EB</color>
+    <color name="fill_pressed">#FFD9D9DE</color>
+    <color name="segment_on">#FFFFFFFF</color>
+    <color name="primary">#FF1C1C1F</color>
+    <color name="primary_pressed">#FF3A3A40</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="accent">#FFF2643F</color>
+    <color name="destructive">#FFE5484D</color>
+    <color name="badge_bg">#8C141416</color>
+    <color name="shadow">#26000000</color>
+    <color name="accent_tint">#1FF2643F</color>
+</resources>

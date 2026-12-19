@@ -2,150 +2,224 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="28dp"
+        android:paddingHorizontal="@dimen/screen_margin"
+        android:paddingTop="36dp"
         android:paddingBottom="24dp">
 
         <TextView
+            style="@style/Text.LargeTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/config_title"
-            android:textColor="@color/text"
-            android:textSize="26sp" />
+            android:accessibilityHeading="true"
+            android:text="@string/config_title" />
 
-        <!-- Shaped like the widget on the Home screen. -->
-        <FrameLayout
-            android:id="@+id/preview_box"
+        <TextView
+            style="@style/Text.Secondary"
             android:layout_width="match_parent"
-            android:layout_height="240dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/config_subtitle" />
 
-            <ImageView
-                android:id="@+id/preview"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/config_title"
-                android:scaleType="centerCrop"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/preview_empty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/preview_empty"
-                android:textColor="@color/text_soft"
-                android:textSize="15sp" />
-
-            <ProgressBar
-                android:id="@+id/progress"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:indeterminateTint="@color/text"
-                android:visibility="gone" />
-        </FrameLayout>
-
-        <Button
-            android:id="@+id/choose"
-            style="@style/PrimaryButton"
+        <!-- Stage: the preview box takes the widget's own shape and sits centered on it. -->
+        <FrameLayout
+            style="@style/Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="@string/choose" />
+            android:padding="20dp">
 
-        <Button
-            android:id="@+id/remove"
-            style="@style/SecondaryButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/remove" />
+            <FrameLayout
+                android:id="@+id/preview_box"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:layout_gravity="center_horizontal">
 
-        <TextView
-            style="@style/Label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="@string/display" />
+                <ImageView
+                    android:id="@+id/preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/hero_desc"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
 
-        <RadioGroup
-            android:id="@+id/mode"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
+                <LinearLayout
+                    android:id="@+id/preview_empty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
 
-            <RadioButton
-                android:id="@+id/mode_fill"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:buttonTint="@color/text"
-                android:text="@string/mode_fill"
-                android:textColor="@color/text"
-                android:textSize="16sp" />
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="@drawable/icon_circle"
+                        android:importantForAccessibility="no"
+                        android:padding="14dp"
+                        android:src="@drawable/ic_photo_large" />
 
-            <RadioButton
-                android:id="@+id/mode_fit"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:buttonTint="@color/text"
-                android:text="@string/mode_fit"
-                android:textColor="@color/text"
-                android:textSize="16sp" />
-        </RadioGroup>
+                    <TextView
+                        style="@style/Text.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/preview_empty" />
+                </LinearLayout>
 
+                <TextView
+                    android:id="@+id/preview_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/badge_bg"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.08"
+                    android:paddingHorizontal="9dp"
+                    android:paddingVertical="3dp"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="11sp"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:indeterminateTint="@color/text"
+                    android:visibility="gone" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- Media -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:orientation="horizontal">
 
-            <TextView
-                style="@style/Label"
+            <Button
+                android:id="@+id/choose"
+                style="@style/SecondaryButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/corners" />
+                android:layout_weight="1.35"
+                android:text="@string/choose" />
 
-            <TextView
-                android:id="@+id/radius_value"
-                style="@style/Label"
-                android:layout_width="wrap_content"
+            <Button
+                android:id="@+id/remove"
+                style="@style/DestructiveButton"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFeatureSettings="tnum" />
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="@string/remove" />
         </LinearLayout>
 
-        <SeekBar
-            android:id="@+id/radius"
+        <!-- Display -->
+        <TextView
+            style="@style/Text.Section"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="32dp"
+            android:accessibilityHeading="true"
+            android:text="@string/display" />
+
+        <LinearLayout
+            style="@style/Card"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginHorizontal="-12dp"
-            android:progressTint="@color/text"
-            android:thumbTint="@color/text" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <RadioGroup
+                android:id="@+id/mode"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/segment_track"
+                android:orientation="horizontal"
+                android:padding="3dp">
+
+                <RadioButton
+                    android:id="@+id/mode_fill"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/mode_fill" />
+
+                <RadioButton
+                    android:id="@+id/mode_fit"
+                    style="@style/Segment"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/mode_fit" />
+            </RadioGroup>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.75dp"
+                android:layout_marginTop="18dp"
+                android:background="@color/hairline" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/corners" />
+
+                <TextView
+                    android:id="@+id/radius_value"
+                    style="@style/Text.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/radius"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginHorizontal="-4dp"
+                android:paddingHorizontal="13dp"
+                android:maxHeight="4dp"
+                android:minHeight="4dp"
+                android:progressDrawable="@drawable/seek_progress"
+                android:splitTrack="false"
+                android:thumb="@drawable/seek_thumb" />
+        </LinearLayout>
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:minHeight="24dp" />
+            android:minHeight="28dp" />
 
         <Button
             android:id="@+id/save"
             style="@style/PrimaryButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
             android:text="@string/save" />
     </LinearLayout>
 </ScrollView>

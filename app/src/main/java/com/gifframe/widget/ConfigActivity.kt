@@ -4,12 +4,12 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.graphics.Outline
-import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.ImageDecoder
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.Button
@@ -22,7 +22,6 @@ import android.widget.TextView
 import android.widget.Toast
 import java.io.File
 import kotlin.concurrent.thread
-import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -41,7 +40,9 @@ class ConfigActivity : Activity() {
 
     private lateinit var previewBox: FrameLayout
     private lateinit var preview: ImageView
-    private lateinit var previewEmpty: TextView
+    private lateinit var previewEmpty: View
+    private lateinit var previewBadge: TextView
+    private lateinit var chooseButton: Button
     private lateinit var removeButton: Button
     private lateinit var saveButton: Button
     private lateinit var progress: ProgressBar
@@ -57,6 +58,8 @@ class ConfigActivity : Activity() {
         previewBox = findViewById(R.id.preview_box)
         preview = findViewById(R.id.preview)
         previewEmpty = findViewById(R.id.preview_empty)
+        previewBadge = findViewById(R.id.preview_badge)
+        chooseButton = findViewById(R.id.choose)
         removeButton = findViewById(R.id.remove)
         saveButton = findViewById(R.id.save)
         progress = findViewById(R.id.progress)
@@ -68,17 +71,21 @@ class ConfigActivity : Activity() {
         removeImage = savedInstanceState?.getBoolean("remove") ?: false
         pendingSource = savedInstanceState?.getString("pending")?.let(::File)?.takeIf { it.isFile }
 
-        findViewById<Button>(R.id.choose).setOnClickListener { pick() }
+        chooseButton.setOnClickListener { pick() }
         removeButton.setOnClickListener {
             discardPending()
             removeImage = true
-            showPreview(null)
+            showPreview(null, null)
         }
         saveButton.setOnClickListener { save() }
 
         val mode = findViewById<RadioGroup>(R.id.mode)
         mode.check(if (fill) R.id.mode_fill else R.id.mode_fit)
-        mode.setOnCheckedChangeListener { _, checked -> fill = checked == R.id.mode_fill; layoutPreview() }
+        mode.setOnCheckedChangeListener { group, checked ->
+            fill = checked == R.id.mode_fill
+            group.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            layoutPreview()
+        }
 
         val radius = findViewById<SeekBar>(R.id.radius)
         radius.max = WidgetStore.MAX_RADIUS_DP
@@ -111,7 +118,7 @@ class ConfigActivity : Activity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        (preview.drawable as? AnimatedImageDrawable)?.stop()
+        MediaPreview.stop(preview.drawable)
         if (isFinishing && !saving) discardPending()
     }
 
@@ -161,7 +168,7 @@ class ConfigActivity : Activity() {
                         }
                     }
                 }
-                decode(file) != null
+                MediaPreview.decode(file, 256) != null
             } catch (e: Exception) {
                 false
             }
@@ -187,36 +194,29 @@ class ConfigActivity : Activity() {
 
     // ---- Preview -------------------------------------------------------------------------
 
-    private fun decode(file: File): Drawable? = try {
-        ImageDecoder.decodeDrawable(ImageDecoder.createSource(file)) { decoder, info, _ ->
-            val longest = max(info.size.width, info.size.height)
-            if (longest > 1080) {
-                val k = 1080f / longest
-                decoder.setTargetSize(max(1, (info.size.width * k).roundToInt()), max(1, (info.size.height * k).roundToInt()))
-            }
-        }
-    } catch (e: Exception) {
-        null
-    }
-
     private fun loadPreview(file: File?) {
-        if (file == null) { showPreview(null); return }
+        if (file == null) { showPreview(null, null); return }
         thread {
-            val d = decode(file)
-            runOnUiThread { if (!isDestroyed) showPreview(d) }
+            val d = MediaPreview.decode(file)
+            val kind = MediaPreview.kind(file, d)
+            runOnUiThread { if (!isDestroyed) showPreview(d, kind) }
         }
     }
 
-    private fun showPreview(d: Drawable?) {
-        (preview.drawable as? AnimatedImageDrawable)?.stop()
+    private fun showPreview(d: Drawable?, kind: MediaPreview.Kind?) {
+        MediaPreview.stop(preview.drawable)
         preview.setImageDrawable(d)
-        if (d is AnimatedImageDrawable) {
-            d.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
-            d.start()
-        }
+        MediaPreview.play(d)
         val has = d != null
+        if (has) {
+            preview.alpha = 0f
+            preview.animate().alpha(1f).setDuration(180).start()
+        }
         preview.visibility = if (has) View.VISIBLE else View.GONE
         previewEmpty.visibility = if (has) View.GONE else View.VISIBLE
+        previewBadge.visibility = if (has && kind != null) View.VISIBLE else View.GONE
+        kind?.let { previewBadge.setText(MediaPreview.badge(it)) }
+        chooseButton.setText(if (has) R.string.choose_replace else R.string.choose)
         removeButton.isEnabled = has
         removeButton.alpha = if (has) 1f else 0.4f
         layoutPreview()
@@ -244,8 +244,7 @@ class ConfigActivity : Activity() {
 
         previewBox.background = GradientDrawable().apply {
             cornerRadius = radiusPx
-            setStroke((resources.displayMetrics.density).roundToInt().coerceAtLeast(1), 0x33FFFFFF,
-                6 * resources.displayMetrics.density, 4 * resources.displayMetrics.density)
+            setColor(getColor(R.color.fill))
         }
 
         val d = preview.drawable
@@ -258,7 +257,7 @@ class ConfigActivity : Activity() {
             val s = min(bw.toFloat() / d.intrinsicWidth, bh.toFloat() / d.intrinsicHeight)
             lp.width = (d.intrinsicWidth * s).roundToInt()
             lp.height = (d.intrinsicHeight * s).roundToInt()
-            preview.scaleType = ImageView.ScaleType.FIT_XY
+            preview.scaleType = ImageView.ScaleType.FIT_CENTER
         }
         lp.gravity = Gravity.CENTER
         preview.layoutParams = lp
@@ -275,6 +274,8 @@ class ConfigActivity : Activity() {
     private fun save() {
         if (saving) return
         saving = true
+        saveButton.performHapticFeedback(
+            if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
         setBusy(true)
         val app = applicationContext
         val id = widgetId
@@ -297,7 +298,7 @@ class ConfigActivity : Activity() {
     private fun setBusy(busy: Boolean) {
         progress.visibility = if (busy) View.VISIBLE else View.GONE
         saveButton.isEnabled = !busy
-        findViewById<Button>(R.id.choose).isEnabled = !busy
+        chooseButton.isEnabled = !busy
     }
 
     companion object {
